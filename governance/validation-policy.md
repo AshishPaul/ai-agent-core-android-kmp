@@ -11,6 +11,10 @@
 - Ensure project overlays describe current repository reality, not aspirational future state.
 - Ensure draft files are not referenced as stable defaults.
 - Review session files regularly and archive or promote content when tasks close.
+- When validation or other work is proposed for deferral, require an explicit risk assessment first:
+  - what could become unstable or misleading if deferred,
+  - whether the deferred item is a release/story gate,
+  - whether postponement is advisable, cautionary, or not advisable.
 
 ## Update workflow
 1. Draft change under the appropriate `draft/` layer.
