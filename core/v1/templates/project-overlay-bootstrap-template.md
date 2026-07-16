@@ -24,8 +24,8 @@ ai/
 ```
 
 ## 2) Root entrypoint (`AGENTS.md`)
-- load `ai/core-shared/AGENT_CORE.md` first
-- then `ai/projects/<project-slug>/AGENT_PROJECT.md`
+- load `{core}/AGENT_CORE.md` first
+- then `{overlay}/<project-slug>/AGENT_PROJECT.md`
 - then relevant stable files in both layers
 - include handoff/session rule for active tasks
 

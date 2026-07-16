@@ -12,7 +12,7 @@ Applies to both:
 
 ## 0) Inputs to collect first
 
-- `project_slug`: short id used in `ai/projects/<project_slug>/`
+- `project_slug`: short id used in `{overlay}/<project_slug>/`
 - `project_type`: Android, KMP, backend, web, or mixed
 - `module_map`: current or planned modules and owners
 - `dependency_direction`: current or target allowed module dependency flow
@@ -67,29 +67,29 @@ ai/
 Then set load order:
 
 1. `AGENTS.md`
-2. `ai/core-shared/AGENT_CORE.md`
-3. relevant stable files under `ai/core-shared/v1/`
-4. `ai/projects/<project_slug>/AGENT_PROJECT.md`
-5. relevant stable files under `ai/projects/<project_slug>/`
+2. `{core}/AGENT_CORE.md`
+3. relevant stable files under `{core}/v1/`
+4. `{overlay}/<project_slug>/AGENT_PROJECT.md`
+5. relevant stable files under `{overlay}/<project_slug>/`
 6. session/draft only when active or explicitly requested
 
 ## 4) Minimum stable files to add
 
 ### Core layer
 
-- `ai/core-shared/AGENT_CORE.md`
-- `ai/core-shared/v1/AGENT_CORE_GUIDE.md`
-- `ai/core-shared/v1/base/instruction-maintenance.md`
-- `ai/core-shared/v1/templates/project-overlay-bootstrap-template.md`
+- `{core}/AGENT_CORE.md`
+- `{core}/v1/AGENT_CORE_GUIDE.md`
+- `{core}/v1/base/instruction-maintenance.md`
+- `{core}/v1/templates/project-overlay-bootstrap-template.md`
 
 ### Project layer
 
-- `ai/projects/<project_slug>/AGENT_PROJECT.md`
-- `ai/projects/<project_slug>/context/project.md`
-- `ai/projects/<project_slug>/context/modules.md`
-- `ai/projects/<project_slug>/context/architecture.md`
-- `ai/projects/<project_slug>/context/di.md`
-- `ai/projects/<project_slug>/context/error-handling.md`
+- `{overlay}/<project_slug>/AGENT_PROJECT.md`
+- `{overlay}/<project_slug>/context/project.md`
+- `{overlay}/<project_slug>/context/modules.md`
+- `{overlay}/<project_slug>/context/architecture.md`
+- `{overlay}/<project_slug>/context/di.md`
+- `{overlay}/<project_slug>/context/error-handling.md`
 
 ## 5) Session and handoff model
 
@@ -102,9 +102,9 @@ Use project session files for in-flight work only:
 
 Promote durable outcomes to:
 
-- `ai/projects/<project_slug>/decisions/` (project truth)
-- `ai/core-shared/v1/` (reusable stable)
-- `ai/projects/<project_slug>/draft/` or `ai/core-shared/draft/` (proposals)
+- `{overlay}/<project_slug>/decisions/` (project truth)
+- `{core}/v1/` (reusable stable)
+- `{overlay}/<project_slug>/draft/` or `{core}/draft/` (proposals)
 
 ## 6) Ops automation model
 

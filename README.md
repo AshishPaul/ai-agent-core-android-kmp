@@ -19,17 +19,17 @@ overlay. The core itself stays free of all project-specific content.
 
 ## Structure
 - `core/` reusable entrypoint and versioned instruction packs
-- `governance/` scope, conflict-resolution, and validation policies
+- `core/governance/` scope, conflict-resolution, and validation policies (canonical location)
 
 ## Usage in a project
 Each project that uses this shared core should:
 1. Reference `core/AGENT_CORE.md` as the first stable read.
-2. Maintain its own project overlay under `<project-root>/ai/projects/<slug>/`.
+2. Maintain its own project overlay under `<project-root>/{overlay}/`.
 3. Keep project-specific instructions (modules, rules, skills, flows) in the project overlay only.
-4. Run `ai/scripts/sync-core-shared.sh pull` at the start of each AI session.
+4. Run the project's `sync-core-shared.sh pull` at the start of each AI session.
 
 ## Adding a new project
-1. Create `<project-root>/ai/projects/<slug>/AGENT_PROJECT.md`.
+1. Create `<project-root>/{overlay}/AGENT_PROJECT.md`.
 2. Update `<project-root>/AGENTS.md` to load this shared core first, then the project overlay.
 3. Document any deviations from core patterns in the project overlay.
 
@@ -42,6 +42,9 @@ Each project that uses this shared core should:
 6. Other repositories using this hub should pull on their next session.
 
 ## Sync mechanism
-Projects consume this core via a local rsync-based script (`sync-core-shared.sh`).
+Projects consume this core through their local `sync-core-shared.sh` script:
+- submodule mode (preferred): sync via `git submodule`
+- legacy mode: sync via `rsync`
+
 This GitHub repo is the canonical backup and version history.
 See `HUB_GIT_POLICY.md` for isolation rules.

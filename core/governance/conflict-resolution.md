@@ -9,7 +9,7 @@ Apply instructions in this priority order:
 
 ## Additional rules
 - If project reality conflicts with a core pattern, prefer the project overlay.
-  - If a core improvement is discovered, record it in `ai/core-shared/draft/` (local) and promote to hub with `aiw s push --yes` after confirmation.
+  - If a core improvement is discovered, record it in `{core}/draft/` (local) and promote to hub with `aiw s push --yes` after confirmation.
 - Drafts never silently replace stable guidance.
 - Architecture disagreements must be surfaced explicitly; do not silently guess.
 

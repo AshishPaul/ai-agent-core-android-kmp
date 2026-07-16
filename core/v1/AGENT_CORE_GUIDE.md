@@ -4,9 +4,10 @@ This is the reusable core pack intended to be portable across multiple software 
 
 ## Contents
 - `base/` universal engineering principles and instruction-maintenance playbooks
-- `platform/kmp/` Kotlin Multiplatform and Compose Multiplatform practices
-- `architecture/` reusable architectural patterns and evaluation criteria
-- `rules/` reusable guardrails
+- `platform/kmp/` Kotlin Multiplatform and Compose Multiplatform practices (incl. `sqldelight-rules.md`)
+- `architecture/` reusable architectural patterns and evaluation criteria (incl. `ai-provider-abstraction.md`)
+- `rules/` reusable guardrails: `core-rules`, `naming-conventions`, `refactor-rules`,
+  `completion-governance`, `deferral-governance`, `direction-check`, `git-workflow`
 - `skills/` generic task playbooks
 - `audits/` generic audit prompts
 - `templates/` reusable templates (feature/refactor/task + project overlay bootstrap)

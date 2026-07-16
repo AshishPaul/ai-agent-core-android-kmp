@@ -7,7 +7,7 @@
 - Removed project-specific references from shared core docs to keep this layer project-agnostic.
 
 ## 2026-05-16
-- Standardized local-execution guidance to `ai/core-shared/` for bounded workspace reliability.
+- Standardized local-execution guidance to `{core}/` for bounded workspace reliability.
 - Expanded reusable core pack with instruction maintenance and project-bootstrap assets.
 - Tightened reusable rules for path portability and ownership-change synchronization.
 

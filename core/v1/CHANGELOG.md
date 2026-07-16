@@ -1,5 +1,18 @@
 # AI Core Changelog
 
+## 2026-07-16
+- Promoted reusable governance/patterns from a project overlay into core (project-agnostic):
+  - `v1/rules/completion-governance.md` — dual-validation + doc-sync definition of done.
+  - `v1/rules/deferral-governance.md` — evaluate-before-defer protocol.
+  - `v1/rules/direction-check.md` — 🚦 direction-check + 💡 suggestion mechanism.
+  - `v1/rules/git-workflow.md` — epic/branch/commit convention.
+  - `v1/architecture/ai-provider-abstraction.md` — interface-first AI/provider layer.
+  - `v1/platform/kmp/sqldelight-rules.md` — migration/access/data-preservation guardrails.
+- Extended `v1/base/instruction-maintenance.md` with documentation hygiene, a reference-integrity
+  check gate, decisions-log hygiene, and a context-retrieval protocol.
+- Adopted mount-agnostic path convention (`<core>/`, `<overlay>/`) so references survive any mount
+  point (e.g. `.ai/shared/`, legacy `{core}/`).
+
 ## 2026-05-16
 - Added reusable instruction-maintenance playbook: `v1/base/instruction-maintenance.md`.
 - Added new-project bootstrap template: `v1/templates/project-overlay-bootstrap-template.md`.

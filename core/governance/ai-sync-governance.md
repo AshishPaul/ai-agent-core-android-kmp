@@ -9,7 +9,7 @@ This policy defines how shared AI core instructions are synchronized across repo
 
 ## Repository-local mirrors
 Each project keeps a local execution mirror at:
-- `<repo>/ai/core-shared/`
+- `<repo>/{core}/`
 
 Agents execute from the local mirror, not directly from hub paths.
 
@@ -20,7 +20,7 @@ Run:
 ai/scripts/sync-core-shared.sh pull
 ```
 
-### After editing any `ai/core-shared/` file
+### After editing any `{core}/` file
 Run:
 ```bash
 ai/scripts/sync-core-shared.sh push --yes
@@ -34,7 +34,7 @@ ai/scripts/sync-core-shared.sh pull
 Agent must automatically run:
 1. `ai/scripts/sync-core-shared.sh status`
 2. `ai/scripts/sync-core-shared.sh pull`
-3. If current repo has local `ai/core-shared/` edits intended for hub: `ai/scripts/sync-core-shared.sh push --yes`
+3. If current repo has local `{core}/` edits intended for hub: `ai/scripts/sync-core-shared.sh push --yes`
 4. Final `ai/scripts/sync-core-shared.sh status` verification
 
 ## Conflict handling
@@ -53,7 +53,7 @@ Supported modes:
 - `tracked` — repo tracks `ai/` changes in git (personal projects)
 - `local_only` — repo ignores `ai/` in git (office/local execution projects)
 
-Each project overlay must define its mode in a local policy file under `ai/projects/<slug>/rules/`.
+Each project overlay must define its mode in a local policy file under `{overlay}/rules/`.
 
 ## Agent reporting requirements
 After any sync action, report:

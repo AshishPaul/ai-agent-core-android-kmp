@@ -34,10 +34,38 @@ Use this playbook when auditing or updating an AI instruction set.
 - move to draft: speculative guidance not yet approved as stable truth
 
 ## Core vs project boundary
-- core (`ai/core-shared/`): reusable, project-agnostic patterns
-- project overlay (`ai/projects/<slug>/`): repository truth and local constraints
+> Path convention: `{core}/` = the shared-core mount (project-configurable; canonical `.ai/shared/`),
+> `{overlay}/` = the project overlay mount (canonical `.{overlay}/`).
+- core (`{core}/`): reusable, project-agnostic patterns
+- project overlay (`{overlay}/`): repository truth and local constraints
 
 If a project-specific rule appears reusable across multiple repos:
 - copy the generalized version into core (no project names)
 - keep a local project delta file only for true local differences
+
+## Documentation hygiene & anti-staleness
+- **"Touch it, sync it":** when a change adds/renames/deletes a symbol, screen, table/column,
+  dependency, destination, or flow that a doc references, update that doc in the **same change**.
+- **Live vs historical is explicit:** keep authoritative state in the live docs/rules/session files;
+  keep point-in-time snapshots in a `COMPLETED/`/`archive/` area and never read them for current state.
+- **Prefer capability-level docs over file enumerations:** describe *what exists and why*; keep fragile
+  exhaustive file lists in a generated tree file and the code, not in prose.
+- **Spot-verify against code** before trusting existing doc text — it may already be stale.
+- **Mark status truthfully** (`PLAN`/`ACTIVE`/`DONE`/`DEFERRED`); update references when a plan ships.
+
+## Reference-integrity check (autonomy gate)
+- Provide/run a repo link checker that verifies every doc/instruction path referenced in the **live**
+  surface exists on disk (skipping the shared submodule + historical archives).
+- Treat broken references as a doc-sync failure: a story/task is not `Done` while any exist.
+
+## Decisions-log hygiene
+- Newest on top; append a dated entry per non-trivial decision.
+- **Look up by grepping the topic/id** — do not read the log end-to-end.
+- **Rollup:** when a phase/milestone closes, move that phase's entries to an archived log and keep only
+  the current (+ previous) phase live, so read cost stays bounded as the project grows.
+
+## Context-retrieval protocol (find context cheaply)
+Deterministic order, stop when satisfied: active-task file → item-by-id (e.g. story doc) → topic index
+(context pointers) → roadmap/phase → rules → decisions-log grep. Avoid blind semantic search when a
+deterministic path exists; never search historical/archived folders for current state.
 

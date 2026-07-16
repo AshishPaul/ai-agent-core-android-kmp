@@ -9,7 +9,7 @@ It contains reusable agent guidance, governance policies, coding rules, skills, 
 It does not contain any project-specific instructions, code, or configuration.
 
 ## How projects consume it
-Each project maintains a local mirror at `<repo>/ai/core-shared/` using:
+Each project maintains a local mirror at `<repo>/{core}/` using:
 ```bash
 ai/scripts/sync-core-shared.sh pull   # fetch latest from hub
 ai/scripts/sync-core-shared.sh push --yes  # contribute edits back to hub
@@ -28,7 +28,7 @@ It is NOT used as a git remote by any project's sync script.
 
 ## Contributing
 Any project may contribute improvements back to this hub:
-1. Edit local `ai/core-shared/` in your project.
+1. Edit local `{core}/` in your project.
 2. Run `ai/scripts/sync-core-shared.sh push --yes`.
 3. The hub local directory is updated.
 4. Commit and push to this GitHub repo manually from the hub directory.

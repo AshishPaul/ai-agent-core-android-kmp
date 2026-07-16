@@ -3,13 +3,18 @@
 This is the shared, project-agnostic entrypoint for the AI instruction system.
 It is designed to be reusable across multiple Android/KMP repositories.
 
+## Path conventions (mount-agnostic)
+References in this core use placeholders so they survive any mount point:
+- `{core}/` = this shared-core root (project-configurable; canonical `.ai/shared/`, legacy `ai/core-shared/`).
+- `{overlay}/` = the project overlay root (canonical `.ai/project/`, legacy `ai/projects/<slug>/`).
+
 ## Purpose
 - Provide common guidance reusable across Android native and Kotlin Multiplatform repositories.
 - Define the loading contract for the reusable core layer.
 - Offer optional architecture patterns without forcing a single style on every project.
 
 ## Execution model
-- Use this repository-local `ai/core-shared/` path as the execution source.
+- Use this repository-local `{core}/` path as the execution source.
 - If a canonical upstream shared-core repo exists, sync should be explicit task work; agents should not assume direct filesystem access outside workspace boundaries.
 
 ## Scope
@@ -51,7 +56,7 @@ Every time an AI agent converses with the user (not just big tasks), follow this
 1. **Capture decisions & context** – If the conversation produces a decision, insight, architectural choice, or clarification, persist it immediately:
    - Ephemeral/task-specific → `session/CURRENT_TASK.md` or `session/DECISIONS_LOG.md`
    - Permanent project truth → appropriate file under `rules/`, `context/`, or `flows/`
-   - Reusable cross-project → `ai/core-shared/v1/` or `ai/core-shared/draft/`
+   - Reusable cross-project → `{core}/v1/` or `{core}/draft/`
 2. **Update session state** – Keep `session/CURRENT_TASK.md` current with latest status, even for small incremental progress.
 
 ### On task start
@@ -63,7 +68,7 @@ Every time an AI agent converses with the user (not just big tasks), follow this
 - Update any stable docs (`rules/`, `context/`, `flows/`) if the task changed project norms.
 
 ### Auto-sync shared core after modifications
-Whenever `ai/core-shared/` files are modified in any project, the agent must run:
+Whenever `{core}/` files are modified in any project, the agent must run:
 ```bash
 ai/scripts/sync-core-shared.sh push --yes
 ```
@@ -81,5 +86,5 @@ On explicit user request to "sync shared core", the agent must follow
 
 ## Relationship with project overlays
 - This core defines reusable guidance.
-- Project overlays (in `<project-root>/ai/projects/<slug>/`) define repository truth.
+- Project overlays (in `<project-root>/{overlay}/`) define repository truth.
 - Session files are temporary and must not silently replace stable core or project guidance.
