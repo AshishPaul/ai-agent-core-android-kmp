@@ -1,5 +1,10 @@
 # AI Core Changelog
 
+## 2026-07-17
+- Added reusable instruction skill `v1/skills/instruction/context-freshness.md` (+ generic
+  `check-context-freshness.sh` and `context-manifest.sample.conf`): a zero-LLM-token
+  context-freshness / anti-staleness check for actively-developed repos.
+
 ## 2026-05-28
 - Added shared sync policy file: `governance/ai-sync-governance.md`.
 - Updated `AGENT_CORE.md` load order to include governance sync policy.

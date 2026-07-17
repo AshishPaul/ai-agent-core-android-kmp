@@ -58,6 +58,14 @@ If a project-specific rule appears reusable across multiple repos:
   surface exists on disk (skipping the shared submodule + historical archives).
 - Treat broken references as a doc-sync failure: a story/task is not `Done` while any exist.
 
+## Context-freshness check (cheap anti-staleness gate)
+- For actively-developed repos, add a **zero-LLM-token** freshness check that fingerprints the
+  source files each context doc is derived from and flags drift — so a re-scan is targeted (only the
+  changed topics) instead of scanning the whole repo. See `v1/skills/instruction/context-freshness.md`
+  (ships a generic `check-context-freshness.sh` + `context-manifest.sample.conf`).
+- Run it at session start; on STALE, confirm with the user, re-scan only the drifted topics, then
+  reset the baseline.
+
 ## Decisions-log hygiene
 - Newest on top; append a dated entry per non-trivial decision.
 - **Look up by grepping the topic/id** — do not read the log end-to-end.

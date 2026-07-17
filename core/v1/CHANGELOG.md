@@ -1,5 +1,13 @@
 # AI Core Changelog
 
+## 2026-07-17
+- Added reusable skill `v1/skills/instruction/context-freshness.md` — a zero-LLM-token
+  context-freshness check for actively-developed repos. Ships a generic, config-driven
+  `check-context-freshness.sh` (env-overridable `CONTEXT_MANIFEST` / `CONTEXT_BASELINE`) and a
+  `context-manifest.sample.conf` anchor-map template.
+- Extended `v1/base/instruction-maintenance.md` with a "context-freshness check" gate that
+  complements the reference-integrity (link) check with a content-drift check.
+
 ## 2026-07-16
 - Promoted reusable governance/patterns from a project overlay into core (project-agnostic):
   - `v1/rules/completion-governance.md` — dual-validation + doc-sync definition of done.
