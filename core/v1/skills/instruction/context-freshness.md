@@ -39,6 +39,8 @@ reference-integrity link checker (paths exist) with a **content-drift** check (d
   or reference directly).
 - `context-manifest.sample.conf` — sample anchor map to copy and adapt to the repo's module/source
   layout.
+- `ADOPTION.md` — copy-paste, per-project adoption runbook (rsync + submodule; new + legacy layout;
+  multi-module KMP starter manifest).
 
 ## Adoption checklist (per project)
 1. Copy `check-context-freshness.sh` into the project's scripts dir (or reference the core copy).
@@ -47,4 +49,5 @@ reference-integrity link checker (paths exist) with a **content-drift** check (d
 3. Run `check-context-freshness.sh update` to write the initial baseline.
 4. Add the session-start check + "on context edit, run `update`" convention to the project's
    instruction/session docs.
+
 
