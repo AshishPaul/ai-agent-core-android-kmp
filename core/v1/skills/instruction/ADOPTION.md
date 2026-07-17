@@ -12,20 +12,26 @@ shared core. Works for both layouts — substitute the overlay/scripts paths for
 Below uses the **new layout**; swap paths if you're still on the legacy one.
 
 ## 1. Get the skill into your project's core mirror
-- **Local rsync projects** (e.g. eTc, etcBroadcaster_KMP, etcCloudCastInstaller_KMP):
+- **Local rsync-mirror projects** (core mirrored from a local hub, `.ai/` git-excluded):
   ```bash
   AI_LOCAL_CORE_MIRROR_DIR="$PWD/.ai/shared/core" .ai/scripts/sync-core-shared.sh pull
   ```
-- **Submodule projects** (e.g. CartSense): `.ai/scripts/sync-core-shared.sh pull`
+- **Submodule projects** (core is a committed git submodule): `.ai/scripts/sync-core-shared.sh pull`
   (or copy the files directly if the hub isn't pushed yet).
 
 This lands `v1/skills/instruction/{context-freshness.md, check-context-freshness.sh, context-manifest.sample.conf}`.
 
-## 2. Install the script into your scripts dir
+## 2. Install the scripts into your scripts dir
 ```bash
+# Generic, project-agnostic tooling (single source of truth in the core):
+cp .ai/shared/core/v1/skills/instruction/scripts/*.sh .ai/scripts/
 cp .ai/shared/core/v1/skills/instruction/check-context-freshness.sh .ai/scripts/
-chmod +x .ai/scripts/check-context-freshness.sh
+chmod +x .ai/scripts/*.sh
 ```
+Re-run this after every `sync-core-shared.sh pull` so the generic scripts stay identical across
+repos. The **overlay-owned** scripts (`generate-quickstart-map.sh`, `validate-instructions.sh`,
+`sync-core-shared.sh`, `regen-directory-tree.sh`) are project-specific — keep and adapt those
+locally; see `scripts/README.md` in the core for the split.
 The script is config-driven; manifest/baseline paths are env-overridable
 (`CONTEXT_MANIFEST`, `CONTEXT_BASELINE`). Defaults: `.ai/project/context/context-manifest.conf`
 and `.ai/project/context/.context-baseline`. If your context lives elsewhere (e.g. `docs/`),

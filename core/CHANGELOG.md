@@ -1,5 +1,14 @@
 # AI Core Changelog
 
+## 2026-07-17 (b)
+- Promoted the project-agnostic `.ai/scripts/` helpers into the core as the single source of
+  truth: `v1/skills/instruction/scripts/` now ships generic `aiw.sh`, `check-instruction-links.sh`,
+  `run-audit.sh`, `snapshot-handoff.sh`, `start-task.sh` (+ `README.md` documenting the
+  generic-vs-overlay-owned split). Projects pull + copy these so tooling stops drifting.
+- Genericized `v1/skills/instruction/ADOPTION.md`: removed hardcoded consuming-project names
+  (rsync/submodule described by mode, not by name) and expanded the install step to seed the
+  generic scripts.
+
 ## 2026-07-17
 - Added reusable instruction skill `v1/skills/instruction/context-freshness.md` (+ generic
   `check-context-freshness.sh` and `context-manifest.sample.conf`): a zero-LLM-token
